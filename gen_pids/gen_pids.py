@@ -371,12 +371,8 @@ def map_collections(all_resources: dict, yaml_paths: dict) -> dict:
             # logger.debug("Map resources for collection '%s'", short_filepath)
             collections_count_ref += 1
             for member_res_id in member_list:
-                if member_res_id not in collections:
-                    collections[member_res_id] = {}
-                    collections[member_res_id][DMS_RELATION_TYPE_ISPARTOF] = []
-
-                if DMS_RELATION_TYPE_HASPART not in collections[res_id]:
-                    collections[res_id][DMS_RELATION_TYPE_HASPART] = []
+                utils.ensure_collection_entry(collections, member_res_id, DMS_RELATION_TYPE_ISPARTOF)
+                utils.ensure_collection_entry(collections, res_id, DMS_RELATION_TYPE_HASPART)
                 if member_res_id not in collections[res_id][DMS_RELATION_TYPE_HASPART]:
                     collections[res_id][DMS_RELATION_TYPE_HASPART].append(member_res_id)
                 if res_id not in collections[member_res_id][DMS_RELATION_TYPE_ISPARTOF]:
@@ -387,13 +383,8 @@ def map_collections(all_resources: dict, yaml_paths: dict) -> dict:
             # logger.debug("Map in_collections for resource '%s'", short_filepath)
             in_collections_count_ref += len(parent_list)
             for parent_res_id in parent_list:
-                if parent_res_id not in collections:
-                    collections[parent_res_id] = {}
-                    collections[parent_res_id][DMS_RELATION_TYPE_HASPART] = []
-                if res_id not in collections:
-                    collections[res_id] = {}
-                if DMS_RELATION_TYPE_ISPARTOF not in collections[res_id]:
-                    collections[res_id][DMS_RELATION_TYPE_ISPARTOF] = []
+                utils.ensure_collection_entry(collections, parent_res_id, DMS_RELATION_TYPE_HASPART)
+                utils.ensure_collection_entry(collections, res_id, DMS_RELATION_TYPE_ISPARTOF)
                 if parent_res_id not in collections[res_id][DMS_RELATION_TYPE_ISPARTOF]:
                     collections[res_id][DMS_RELATION_TYPE_ISPARTOF].append(parent_res_id)
                 if res_id not in collections[parent_res_id][DMS_RELATION_TYPE_HASPART]:
