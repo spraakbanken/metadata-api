@@ -814,7 +814,7 @@ wheels = [
 
 [[package]]
 name = "metadata-api"
-version = "4.2.0.dev0"
+version = "4.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "asgi-matomo" },
