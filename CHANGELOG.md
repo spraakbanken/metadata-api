@@ -9,6 +9,11 @@ Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - Fixed a bug in bibtext generation that caused a server error when a resource had no title.
 - Fixed a bug where exceptions were wrongfully labeled as cache errors.
+- Fixed a bug in `gen_pids.py` that caused a collection with nested resources to throw an error.
+
+### Changed
+
+- Updated the PID guide.
 
 ## [4.1.0] - 2026-09-23
 
